@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | BlogGram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== Base Styles ===== */
+        :root {
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #ffffff;
+            --text-muted: #bbbbbb;
+            --accent-gradient: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+            --input-bg: #2b2b2b;
+            --input-border: #444;
+            --input-focus: #fa7e1e;
+            --placeholder: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+            position: absolute;
+            left: 2rem;
+        }
+
+        .nav-center {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+            position: absolute;
+            right: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+
+        .nav-link.active {
+            background-color: #d62976;
+            color: var(--text-light);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--card-bg);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            color: var(--text-muted);
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+
+        /* ===== Main Content ===== */
+.blog-container {
+    padding: 2rem;
+    color: var(--text-light);
+}
+
+/* 🔲 Fixed-size image container with object-fit: contain */
+.blog-cover-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.blog-image-container {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    background-color: #2b2b2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.blog-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+}
+
+.blog-meta-info {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.blog-author-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--card-bg);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.author-pic {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--input-focus);
+}
+
+.blog-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.blog-body {
+    white-space: pre-wrap;
+    font-size: 1.1rem;
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 1rem;
+    line-height: 1.7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-height: 80vh;
+    overflow-x: auto;
+}
+
+/* Comment Section Reuse */
+.comments-section {
+    margin-top: 4rem;
+}
+
+.comment {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+
+.comment-pic {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-body h4 {
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.comment-form textarea {
+    width: 100%;
+    background-color: var(--input-bg);
+    color: var(--text-light);
+    padding: 1rem;
+    border: 1px solid var(--input-border);
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    resize: vertical;
+}
+
+.comment-form button {
+    background: var(--accent-gradient);
+    border: none;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.login-prompt {
+    color: var(--text-muted);
+    margin-top: 1rem;
+}
+
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+        }
+
+        /* ===== Profile + Logout Styles ===== */
+        .user-logged-in {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: absolute;
+            right: 2rem;
+        }
+
+        .profile-pic {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--input-focus);
+            cursor: pointer;
+        }
+
+        .logout-icon i {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .logout-icon:hover i {
+            color: var(--text-light);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">BlogGram</div>
+
+        <div class="nav-center">
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/addpost" class="nav-link">Add Post</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn">Categories ▼</button>
+                    <div class="dropdown-content">
+                        <a href="/" class="dropdown-item">All</a>
+                        <a href="/category/tech" class="dropdown-item">Tech</a>
+                        <a href="/category/philosophy" class="dropdown-item">Philosophy</a>
+                        <a href="/category/poem" class="dropdown-item">Poems</a>
+                        <a href="/category/random" class="dropdown-item">Random</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% if (locals.user) { %>
+            <div class="nav-right user-logged-in">
+                <img src="<%= locals.user.profileImageUrl %>" alt="Profile" class="profile-pic">
+                <a href="/logout" class="nav-link logout-icon" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+            <% } else { %>
+                <div class="nav-right">
+                    <a href="/login" class="nav-link">Login</a>
+                    <a href="/signup" class="nav-link">Sign Up</a>
+                </div>
+                <% } %>
+    </nav>
+
+    <!-- MAIN  -->
+
+
+<section class="blog-container">
+
+        <!-- Blog Info -->
+    <div class="blog-meta-info">
+        <div class="blog-author-box">
+            <img src="<%= blog.createdBy.profileImageUrl || '/images/default-profile.jpg' %>" alt="Author" class="author-pic">
+            <div>
+                <h3 class="author-name"><%= blog.createdBy.fullName %></h3>
+                <span class="blog-type category-<%= blog.type.toLowerCase() %>"><%= blog.type %></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Cover Image -->
+    <div class="blog-cover-wrapper">
+        <div class="blog-image-container">
+            <img src="<%= blog.coverImageUrl %>" alt="Blog Cover" class="blog-image">
+        </div>
+    </div>
+
+
+    <!-- Blog Content -->
+    <div class="blog-content">
+        <h1 class="blog-title"><%= blog.title %></h1>
+        <pre class="blog-body"><%= blog.body %></pre>
+    </div>
+
+    <!-- Comment Section Placeholder -->
+    <div class="comments-section">
+        <h2>Comments</h2>
+
+        <% if (comments.length === 0) { %>
+            <p class="no-comments">No comments yet.</p>
+        <% } else { %>
+            <% comments.forEach(comment => { %>
+                <div class="comment">
+                    <img src="<%= comment.createdBy.profileImageUrl || '/images/user_default_image.jpg' %>" class="comment-pic" alt="User">
+                    <div class="comment-body">
+                        <h4><%= comment.createdBy.fullName %></h4>
+                        <p><%= comment.content %></p>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+
+                 <% if (user) { %>
+            <form action="/comment/<%= blog._id %>" method="POST" class="comment-form">
+                <textarea name="comment" placeholder="Add your comment..." required></textarea>
+                <button type="submit">Post Comment</button>
+            </form>
+        <% } else { %>
+            <p class="login-prompt">Login to post a comment.</p>
+        <% } %>
+    </div>
+</section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <p>© 2024 BlogGram. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
