@@ -1,7 +1,12 @@
 const express = require("express")
 const cookieParser=require("cookie-parser")
 const app = express();
-const PORT = 3000;
+
+const dotenv=require("dotenv")
+dotenv.config()
+
+const PORT = process.env.PORT || 3000;
+const MONGODB_URL=process.env.MONGODB_URL
 
 const {connectMongoDb}=require("./connection")
 const { staticRouter } = require("./routes/staticPage")
@@ -16,7 +21,7 @@ const path = require("path");
 app.set('view engine', 'ejs');
 app.set('views', path.resolve('./views'));
 
-connectMongoDb("mongodb://127.0.0.1:27017/blog-gram")
+connectMongoDb(MONGODB_URL)
     .then(() => console.log("Mongodb is connected"))
 
 app.use(express.urlencoded({ extended: false }))
